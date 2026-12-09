@@ -1,0 +1,10 @@
+{% load i18n %}<div class="ticket">
+  <div class="ticket-main">
+    <p class="ticket-label">{% translate "Reference number" %}</p>
+    <p class="ticket-ref">{{ report.reference }}</p>
+  </div>
+  <div class="ticket-stub">
+    <p>{% include "reports/_status.html" with status=report.status label=report.get_status_display %}</p>
+    <p>{{ report.created_at|date:"j M Y, H:i" }}</p>
+  </div>
+</div>

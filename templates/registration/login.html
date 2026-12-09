@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "County staff sign in" %}{% endblock %}
+{% block content %}
+<div class="wrap narrow">
+  <h1>{% translate "County staff sign in" %}</h1>
+  <form method="post" class="report-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% include "reports/_field.html" with field=form.username %}
+    {% include "reports/_field.html" with field=form.password %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary" type="submit">{% translate "Sign in" %}</button>
+  </form>
+</div>
+{% endblock %}

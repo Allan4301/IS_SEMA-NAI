@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n sema_tags %}
+{% block title %}{% translate "Issues by ward" %}{% endblock %}
+{% block content %}
+<div class="wrap">
+  <h1>{% translate "Issues by ward" %}</h1>
+  <p class="lede">{% translate "Open and resolved reports in each of Nairobi's 85 wards. Pick a ward to see what has been reported there and how quickly it was fixed." %}</p>
+  <div class="ward-groups">
+    {% for sub_county, ward_list in sub_counties.items %}
+      <section class="ward-group">
+        <h2>{{ sub_county }}</h2>
+        <ul>
+          {% for w in ward_list %}
+            <li>
+              <a href="{{ w.get_absolute_url }}">
+                <span class="w-name">{{ w.name }}</span>
+                <span class="w-bar" aria-hidden="true"><span style="width: {{ w.open_count|percent_of:max_open }}%"></span></span>
+                <span class="w-nums">{% blocktranslate with o=w.open_count r=w.resolved_count %}{{ o }} open, {{ r }} resolved{% endblocktranslate %}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n static humanize sema_tags %}
+{% block title %}{{ ward.name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endblock %}
+{% block content %}
+<div class="wrap">
+  <p class="crumbs"><a href="{% url 'wards' %}">{% translate "Wards" %}</a> / {{ ward.sub_county }}</p>
+  <h1>{{ ward.name }}</h1>
+  <div class="tally">
+    <p><strong>{{ counts.open }}</strong> {% translate "open" %}</p>
+    <p><strong>{{ counts.resolved }}</strong> {% translate "resolved" %}</p>
+    <a class="btn btn-primary" href="{% url 'report_new' %}?ward={{ ward.slug }}">{% translate "Report a problem here" %}</a>
+  </div>
+
+  <div class="ward-layout">
+    <div>
+      <nav class="tabs" aria-label="{% translate 'Filter reports' %}">
+        <a href="?show=open" {% if show == "open" %}aria-current="page"{% endif %}>{% translate "Open" %}</a>
+        <a href="?show=resolved" {% if show == "resolved" %}aria-current="page"{% endif %}>{% translate "Resolved" %}</a>
+        <a href="?show=all" {% if show == "all" %}aria-current="page"{% endif %}>{% translate "All" %}</a>
+      </nav>
+      <div id="ward-map" class="map" data-src="{% url 'reports_geojson' %}?ward={{ ward.slug }}&show={{ show }}"></div>
+      <p class="hint">{% translate "Only reports with a map pin appear on the map. SMS reports are listed below." %}</p>
+    </div>
+    <aside>
+      {% if by_category %}
+      <h2>{% translate "By type of problem" %}</h2>
+      <table class="mini-table">
+        <thead><tr><th scope="col">{% translate "Problem" %}</th><th scope="col">{% translate "Open" %}</th><th scope="col">{% translate "Resolved" %}</th></tr></thead>
+        <tbody>
+        {% for row in by_category %}
+          <tr><td>{% if lang == "sw" and row.category__name_sw %}{{ row.category__name_sw }}{% else %}{{ row.category__name|default:_("Being reviewed") }}{% endif %}</td><td>{{ row.open }}</td><td>{{ row.resolved }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </aside>
+  </div>
+
+  <h2>{% translate "Reports" %}</h2>
+  {% if listed %}
+  <ul class="report-list">
+    {% for r in listed %}
+      <li>
+        <a href="{{ r.get_absolute_url }}">
+          <span class="rl-cat">{% if r.category %}{% localised r.category lang %}{% else %}{% translate "Being reviewed" %}{% endif %}</span>
+          <span class="rl-place">{{ r.location_text|default:r.short_description }}</span>
+          <span class="rl-meta">{% include "reports/_status.html" with status=r.status label=r.get_status_display %} <time datetime="{{ r.created_at.isoformat }}">{{ r.created_at|naturaltime }}</time></span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+    <p class="empty">{% translate "Nothing to show here yet. If you have seen a problem in this ward, report it." %}</p>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script src="{% static 'js/ward_map.js' %}"></script>
+{% endblock %}

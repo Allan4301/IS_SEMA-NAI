@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ report.reference }}{% endblock %}
+{% block body_class %}page-staff{% endblock %}
+{% block head %}{% if report.has_location %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endif %}{% endblock %}
+{% block content %}
+<div class="wrap wide">
+  <p class="crumbs"><a href="{% url 'staff:dashboard' %}">Dashboard</a> / {{ report.reference }}</p>
+  <div class="staff-head">
+    <h1>{{ report.reference }}</h1>
+    {% include "reports/_status.html" with status=report.status label=report.get_status_display %}
+    {% if report.needs_triage %}<span class="tag-triage">Needs triage</span>{% endif %}
+  </div>
+
+  <div class="detail-grid">
+    <section>
+      <blockquote class="description">{{ report.description|linebreaksbr }}</blockquote>
+      <dl class="facts">
+        <dt>Category</dt><dd>{{ report.category.name|default:"Not set" }}{% if report.classification_method %} <span class="muted">({{ report.classification_method }}{% if report.classification_confidence is not None %}, {{ report.classification_confidence|floatformat:2 }}{% endif %})</span>{% endif %}</dd>
+        <dt>Department</dt><dd>{{ report.department.name|default:"Not routed" }}</dd>
+        <dt>Ward</dt><dd>{% if report.ward %}{{ report.ward.name }} ({{ report.ward.sub_county }}){% else %}Unknown, follow up with the resident{% endif %}</dd>
+        <dt>Landmark</dt><dd>{{ report.location_text|default:"–" }}</dd>
+        <dt>Channel</dt><dd>{{ report.get_channel_display }}, {{ report.get_language_display }}</dd>
+        <dt>Resident</dt><dd>{% if report.reporter %}{{ report.reporter.name|default:"" }} {{ report.reporter.phone|default:"no phone given" }}{% else %}Anonymous{% endif %}</dd>
+        <dt>Received</dt><dd>{{ report.created_at|date:"j M Y, H:i" }}</dd>
+        <dt>Assigned to</dt><dd>{% if report.assigned_to %}{{ report.assigned_to.get_full_name|default:report.assigned_to.username }}{% else %}Nobody yet{% endif %}</dd>
+      </dl>
+
+      {% if photos %}<div class="photos">{% for p in photos %}<a href="{{ p.image.url }}"><img src="{{ p.image.url }}" alt="Photo attached to {{ report.reference }}"></a>{% endfor %}</div>{% endif %}
+      {% if report.has_location %}<div id="report-map" class="map map-small" data-lat="{{ report.latitude }}" data-lng="{{ report.longitude }}"></div>{% endif %}
+
+      {% if report.duplicate_of %}
+        <div class="callout">
+          <p>Grouped with <a href="{% url 'staff:report_detail' report.duplicate_of.reference %}">{{ report.duplicate_of.reference }}</a>. Status changes on that report are passed on to this one.</p>
+          <form method="post" action="{% url 'staff:ungroup' report.reference %}">{% csrf_token %}<button class="btn btn-small btn-quiet" type="submit">Separate this report</button></form>
+        </div>
+      {% endif %}
+
+      {% if duplicates %}
+        <h2>Grouped reports ({{ duplicates|length }})</h2>
+        <ul class="plain-list">{% for d in duplicates %}<li><a href="{% url 'staff:report_detail' d.reference %}">{{ d.reference }}</a> {{ d.description|truncatechars:70 }} <span class="muted">{{ d.created_at|date:"j M" }}</span></li>{% endfor %}</ul>
+      {% endif %}
+
+      <h2>History</h2>
+      <ol class="timeline">
+        {% for u in updates %}
+          <li>
+            <time datetime="{{ u.created_at.isoformat }}">{{ u.created_at|date:"j M Y, H:i" }}</time>
+            {% include "reports/_status.html" with status=u.status label=u.get_status_display %}
+            {% if u.created_by %}<span class="muted">by {{ u.created_by.get_full_name|default:u.created_by.username }}</span>{% endif %}
+            {% if not u.is_public %}<span class="muted">(internal)</span>{% endif %}
+            {% if u.note %}<p>{{ u.note }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+
+      {% if notifications %}
+        <h2>SMS sent</h2>
+        <ul class="plain-list">{% for n in notifications %}<li><span class="muted">{{ n.created_at|date:"j M H:i" }} {{ n.get_state_display }}</span> {{ n.message }}</li>{% endfor %}</ul>
+      {% endif %}
+    </section>
+
+    <aside class="actions">
+      {% if not report.duplicate_of %}
+      <form method="post" action="{% url 'staff:change_status' report.reference %}" class="action-card">
+        {% csrf_token %}
+        <h2>Update status</h2>
+        {{ status_form.status }}
+        <label for="{{ status_form.note.id_for_label }}">Note</label>
+        {{ status_form.note }}
+        <p class="hint">{{ status_form.note.help_text }}</p>
+        <label class="check">{{ status_form.is_public }} {{ status_form.is_public.label }}</label>
+        <label class="check">{{ status_form.notify }} {{ status_form.notify.label }}</label>
+        <button class="btn btn-primary" type="submit">Save status</button>
+      </form>
+      {% endif %}
+
+      <form method="post" action="{% url 'staff:change_category' report.reference %}" class="action-card">
+        {% csrf_token %}
+        <h2>{% if report.needs_triage %}Set category{% else %}Change category{% endif %}</h2>
+        {{ category_form.category }}
+        <p class="hint">The report moves to the category's department.</p>
+        <button class="btn" type="submit">Save category</button>
+      </form>
+
+      {% if report.department and not report.duplicate_of %}
+      <form method="post" action="{% url 'staff:assign' report.reference %}" class="action-card">
+        {% csrf_token %}
+        <h2>Assign</h2>
+        {{ assign_form.assignee }}
+        <button class="btn" type="submit">Assign</button>
+      </form>
+      {% endif %}
+
+      {% if not report.duplicate_of %}
+      <form method="post" action="{% url 'staff:group' report.reference %}" class="action-card">
+        {% csrf_token %}
+        <h2>Group with an earlier report</h2>
+        <label for="{{ duplicate_form.original.id_for_label }}">{{ duplicate_form.original.label }}</label>
+        {{ duplicate_form.original }}
+        <button class="btn" type="submit">Group</button>
+      </form>
+      {% endif %}
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}{% if report.has_location %}
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script>
+  (function () {
+    var el = document.getElementById("report-map");
+    var ll = [parseFloat(el.dataset.lat), parseFloat(el.dataset.lng)];
+    var map = L.map(el, { scrollWheelZoom: false }).setView(ll, 17);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+    L.circleMarker(ll, { radius: 9, color: "#1A1D1F", weight: 2, fillColor: "#FFC72C", fillOpacity: 1 }).addTo(map);
+  })();
+</script>
+{% endif %}{% endblock %}

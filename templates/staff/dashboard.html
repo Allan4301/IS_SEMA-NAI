@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Dashboard{% endblock %}
+{% block body_class %}page-staff{% endblock %}
+{% block content %}
+<div class="wrap wide">
+  <div class="staff-head">
+    <h1>{% if department %}{{ department.name }}{% else %}All departments{% endif %}</h1>
+    {% if user.is_superuser %}<a class="btn btn-small btn-quiet" href="{% url 'admin:index' %}">Manage categories and users</a>{% endif %}
+  </div>
+
+  <div class="kpis">
+    <a href="?status=open&grouped=on"><strong>{{ summary.open }}</strong> open faults</a>
+    {% if not department %}<a href="?triage=on" class="{% if summary.triage %}kpi-alert{% endif %}"><strong>{{ summary.triage }}</strong> need triage</a>{% endif %}
+    <p><strong>{{ summary.new_this_week }}</strong> reports in the last 7 days</p>
+    <p><strong>{{ summary.resolved_this_week }}</strong> resolved in the last 7 days</p>
+    <p><strong>{% if summary.avg_resolution_days is not None %}{{ summary.avg_resolution_days }}{% else %}–{% endif %}</strong> average days to resolve</p>
+  </div>
+
+  <form method="get" class="filters">
+    {{ form.q.label_tag }}{{ form.q }}
+    {{ form.status }}{{ form.category }}{{ form.ward }}{{ form.channel }}
+    <label class="check">{{ form.triage }} Needs triage only</label>
+    <label class="check">{{ form.grouped }} Hide grouped duplicates</label>
+    <button class="btn btn-small" type="submit">Filter</button>
+    <a href="{% url 'staff:dashboard' %}" class="btn btn-small btn-quiet">Clear</a>
+  </form>
+
+  <div class="table-wrap">
+  <table class="staff-table">
+    <thead>
+      <tr><th scope="col">Reference</th><th scope="col">Problem</th><th scope="col">Ward and place</th><th scope="col">Status</th><th scope="col">Reports</th><th scope="col">Assigned</th><th scope="col">Received</th></tr>
+    </thead>
+    <tbody>
+    {% for r in page %}
+      <tr class="{% if r.needs_triage %}row-triage{% endif %}">
+        <td><a href="{% url 'staff:report_detail' r.reference %}">{{ r.reference }}</a> <span class="chan">{{ r.get_channel_display }}</span></td>
+        <td>{% if r.category %}{{ r.category.name }}{% else %}<span class="tag-triage">Needs triage</span>{% endif %}<br><span class="muted">{{ r.description|truncatechars:60 }}</span></td>
+        <td>{{ r.ward.name|default:"Ward unknown" }}{% if r.location_text %}<br><span class="muted">{{ r.location_text }}</span>{% endif %}</td>
+        <td>{% include "reports/_status.html" with status=r.status label=r.get_status_display %}{% if r.duplicate_of %}<br><span class="muted">grouped with {{ r.duplicate_of.reference }}</span>{% endif %}</td>
+        <td>{% if r.group_size %}{{ r.group_size|add:1 }}{% else %}1{% endif %}</td>
+        <td>{% if r.assigned_to %}{{ r.assigned_to.get_full_name|default:r.assigned_to.username }}{% else %}–{% endif %}</td>
+        <td><time datetime="{{ r.created_at.isoformat }}" title="{{ r.created_at|date:'j M Y H:i' }}">{{ r.created_at|naturaltime }}</time></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7" class="empty">No reports match these filters.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  {% if page.has_other_pages %}
+  <nav class="pager" aria-label="Pages">
+    {% if page.has_previous %}<a href="?{{ querystring }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+    <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="?{{ querystring }}&page={{ page.next_page_number }}">Next</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

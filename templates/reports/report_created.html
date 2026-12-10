@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n sema_tags %}
+{% block title %}{% translate "Report sent" %}{% endblock %}
+{% block content %}
+<div class="wrap narrow confirm">
+  <h1>{% translate "Report sent. Keep this number." %}</h1>
+  {% include "reports/_ticket.html" %}
+
+  {% if report.duplicate_of %}
+    <p class="callout">{% translate "Someone already reported this fault. Your report has been added to theirs, and you will get the same updates." %}</p>
+  {% elif report.needs_triage %}
+    <p class="callout">{% translate "We could not tell which department handles this, so a staff member will review it and send it on." %}</p>
+  {% else %}
+    <p>{% blocktranslate with category=report.category.name department=report.department.name %}Sent to {{ department }} as “{{ category }}”.{% endblocktranslate %}</p>
+  {% endif %}
+
+  {% if report.reporter and report.reporter.phone %}
+    <p>{% translate "We have sent the reference number to your phone. You will get an SMS each time the status changes." %}</p>
+  {% else %}
+    <p>{% translate "You did not add a phone number, so check progress here with your reference number." %}</p>
+  {% endif %}
+  <p>{% blocktranslate with code=SMS_SHORTCODE ref=report.reference %}To check by SMS, send STATUS {{ ref }} to {{ code }}.{% endblocktranslate %}</p>
+
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ report.get_absolute_url }}">{% translate "Follow this report" %}</a>
+    <a class="btn btn-quiet" href="{% url 'report_new' %}">{% translate "Report another problem" %}</a>
+  </div>
+</div>
+{% endblock %}

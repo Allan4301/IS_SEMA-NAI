@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n humanize sema_tags %}
+{% block title %}{% translate "Report a problem to the county" %}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>{% translate "Seen a broken street light, uncollected garbage or a blocked drain?" %}</h1>
+      <p class="lede">{% translate "Tell the county in English or Kiswahili. You get a reference number, and an SMS each time the status changes, until it is fixed." %}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{% url 'report_new' %}">{% translate "Report a problem" %}</a>
+        <a class="btn btn-quiet" href="{% url 'wards' %}">{% translate "See your ward" %}</a>
+      </div>
+    </div>
+    <figure class="sms-demo" aria-label="{% translate 'Example of reporting by SMS' %}">
+      <div class="sms-phone">
+        <p class="sms-to">{% translate "To" %}: {{ SMS_SHORTCODE }}</p>
+        <p class="bubble bubble-out">Taa haiwaki Kenol stage, Kayole North. Ni giza tangu wiki iliyopita.</p>
+        <p class="bubble bubble-in">Sema Nai: Ripoti imepokelewa. Nambari <strong>SN-4F7K9Q</strong>. Aina: Taa ya barabarani haiwaki. Tuma HALI SN-4F7K9Q kujua maendeleo.</p>
+      </div>
+      <figcaption>{% blocktranslate with code=SMS_SHORTCODE %}Works on any phone. Send the problem and the place to {{ code }}.{% endblocktranslate %}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap band">
+  <div class="tally">
+    <p><strong>{{ counts.open|intcomma }}</strong> {% translate "open" %}</p>
+    <p><strong>{{ counts.resolved|intcomma }}</strong> {% translate "resolved" %}</p>
+    <p class="muted">{% translate "Repeated reports of the same fault are counted once." %}</p>
+  </div>
+  <form class="track-inline" action="{% url 'track' %}" method="get">
+    <label for="id_reference">{% translate "Already reported? Enter your reference number" %}</label>
+    <div class="input-row">
+      {{ track_form.reference }}
+      <button class="btn" type="submit">{% translate "Track" %}</button>
+    </div>
+  </form>
+</section>
+
+<section class="wrap how">
+  <h2>{% translate "What happens to your report" %}</h2>
+  <ol class="steps">
+    <li><h3>{% translate "It reaches the right office" %}</h3><p>{% translate "Sema Nai reads your description and sends it to the department responsible: lighting, waste, roads or drainage." %}</p></li>
+    <li><h3>{% translate "Repeats are grouped" %}</h3><p>{% translate "If neighbours already reported the same fault, your report joins theirs so the county sees how many people are affected." %}</p></li>
+    <li><h3>{% translate "You hear back" %}</h3><p>{% translate "County staff update the status. You get an SMS when it is assigned, in progress and resolved." %}</p></li>
+  </ol>
+</section>
+
+{% if recent %}
+<section class="wrap recent">
+  <h2>{% translate "Recently reported" %}</h2>
+  <ul class="report-list">
+    {% for r in recent %}
+      <li>
+        <a href="{{ r.get_absolute_url }}">
+          <span class="rl-cat">{% if r.category %}{% localised r.category lang %}{% else %}{% translate "Being reviewed" %}{% endif %}</span>
+          <span class="rl-place">{{ r.ward.name|default:"" }}{% if r.location_text %}, {{ r.location_text }}{% endif %}</span>
+          <span class="rl-meta">{% include "reports/_status.html" with status=r.status label=r.get_status_display %} <time datetime="{{ r.created_at.isoformat }}">{{ r.created_at|naturaltime }}</time></span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

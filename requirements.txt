@@ -1,0 +1,11 @@
+Django>=5.2,<5.3          # LTS, supported until April 2028
+psycopg[binary]>=3.2      # PostgreSQL driver
+dj-database-url>=2.2
+scikit-learn>=1.6
+joblib>=1.4
+africastalking>=2.0
+Pillow>=11.0
+whitenoise>=6.7
+python-dotenv>=1.0
+polib>=1.2                # compiles translations without GNU gettext
+gunicorn>=23.0            # production web server

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Track a report" %}{% endblock %}
+{% block content %}
+<div class="wrap narrow">
+  <h1>{% translate "Track a report" %}</h1>
+  <form method="get" class="report-form">
+    {% include "reports/_field.html" with field=form.reference %}
+    <button class="btn btn-primary" type="submit">{% translate "Track" %}</button>
+  </form>
+  <p class="hint">{% blocktranslate with code=SMS_SHORTCODE %}You can also send STATUS followed by your reference number to {{ code }}.{% endblocktranslate %}</p>
+</div>
+{% endblock %}

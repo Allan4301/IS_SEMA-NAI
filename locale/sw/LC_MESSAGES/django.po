@@ -1,0 +1,404 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sema-nai\n"
+"Language: sw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid ""
+"Report street lights, garbage, potholes and blocked drains to Nairobi City "
+"County, and follow each report until it is fixed."
+msgstr ""
+"Ripoti taa za barabarani, taka, mashimo na mitaro iliyoziba kwa Kaunti ya "
+"Jiji la Nairobi, na ufuatilie kila ripoti hadi itatuliwe."
+
+msgid "Skip to content"
+msgstr "Ruka hadi maudhui"
+
+msgid "Main"
+msgstr "Kuu"
+
+msgid "Report a problem"
+msgstr "Ripoti tatizo"
+
+msgid "Track"
+msgstr "Fuatilia"
+
+msgid "Wards"
+msgstr "Wadi"
+
+msgid "Dashboard"
+msgstr "Dashibodi"
+
+msgid ""
+"Sema Nai is a student research prototype for Nairobi City County service "
+"reporting. It is not an official county service."
+msgstr ""
+"Sema Nai ni mfano wa utafiti wa mwanafunzi wa kuripoti huduma za Kaunti ya "
+"Jiji la Nairobi. Si huduma rasmi ya kaunti."
+
+msgid "County staff sign in"
+msgstr "Wafanyakazi wa kaunti waingie"
+
+msgid "Sign out"
+msgstr "Toka"
+
+#, python-format
+msgid "No smartphone? SMS your report to %(code)s."
+msgstr "Huna simu janja? Tuma ripoti yako kwa SMS kwenda %(code)s."
+
+msgid "Sign in"
+msgstr "Ingia"
+
+msgid "Reference number"
+msgstr "Nambari ya ripoti"
+
+msgid "Report a problem to the county"
+msgstr "Ripoti tatizo kwa kaunti"
+
+msgid "Seen a broken street light, uncollected garbage or a blocked drain?"
+msgstr ""
+"Umeona taa ya barabarani iliyoharibika, taka zisizozolewa au mtaro ulioziba?"
+
+msgid ""
+"Tell the county in English or Kiswahili. You get a reference number, and an "
+"SMS each time the status changes, until it is fixed."
+msgstr ""
+"Iambie kaunti kwa Kiingereza au Kiswahili. Utapata nambari ya ripoti, na SMS"
+" kila hali inapobadilika, hadi tatizo litatuliwe."
+
+msgid "See your ward"
+msgstr "Tazama wadi yako"
+
+msgid "Example of reporting by SMS"
+msgstr "Mfano wa kuripoti kwa SMS"
+
+msgid "To"
+msgstr "Kwa"
+
+msgid "open"
+msgstr "wazi"
+
+msgid "resolved"
+msgstr "yametatuliwa"
+
+msgid "Repeated reports of the same fault are counted once."
+msgstr "Ripoti zinazorudiwa za tatizo moja zinahesabiwa mara moja."
+
+msgid "Already reported? Enter your reference number"
+msgstr "Umesharipoti? Weka nambari yako ya ripoti"
+
+msgid "What happens to your report"
+msgstr "Nini kinatokea kwa ripoti yako"
+
+msgid "It reaches the right office"
+msgstr "Inafika ofisi husika"
+
+msgid ""
+"Sema Nai reads your description and sends it to the department responsible: "
+"lighting, waste, roads or drainage."
+msgstr ""
+"Sema Nai inasoma maelezo yako na kuyatuma kwa idara inayohusika: taa, taka, "
+"barabara au mitaro."
+
+msgid "Repeats are grouped"
+msgstr "Ripoti zinazojirudia zinaunganishwa"
+
+msgid ""
+"If neighbours already reported the same fault, your report joins theirs so "
+"the county sees how many people are affected."
+msgstr ""
+"Kama majirani walishaaripoti tatizo hilo, ripoti yako inaunganishwa na yao "
+"ili kaunti ione watu wangapi wameathirika."
+
+msgid "You hear back"
+msgstr "Unapata jibu"
+
+msgid ""
+"County staff update the status. You get an SMS when it is assigned, in "
+"progress and resolved."
+msgstr ""
+"Wafanyakazi wa kaunti wanasasisha hali. Unapata SMS inapokabidhiwa, "
+"inaposhughulikiwa na inapotatuliwa."
+
+msgid "Recently reported"
+msgstr "Zilizoripotiwa hivi karibuni"
+
+msgid "Being reviewed"
+msgstr "Inakaguliwa"
+
+#, python-format
+msgid "Works on any phone. Send the problem and the place to %(code)s."
+msgstr "Inafanya kazi kwa simu yoyote. Tuma tatizo na mahali kwenda %(code)s."
+
+msgid "Report sent"
+msgstr "Ripoti imetumwa"
+
+msgid "Report sent. Keep this number."
+msgstr "Ripoti imetumwa. Hifadhi nambari hii."
+
+msgid ""
+"Someone already reported this fault. Your report has been added to theirs, "
+"and you will get the same updates."
+msgstr ""
+"Mtu mwingine alishaaripoti tatizo hili. Ripoti yako imeunganishwa na yake, "
+"na utapata taarifa zilezile."
+
+msgid ""
+"We could not tell which department handles this, so a staff member will "
+"review it and send it on."
+msgstr ""
+"Hatukuweza kujua idara inayohusika, kwa hiyo mfanyakazi ataikagua na "
+"kuituma."
+
+msgid ""
+"We have sent the reference number to your phone. You will get an SMS each "
+"time the status changes."
+msgstr ""
+"Tumetuma nambari ya ripoti kwenye simu yako. Utapata SMS kila hali "
+"inapobadilika."
+
+msgid ""
+"You did not add a phone number, so check progress here with your reference "
+"number."
+msgstr ""
+"Hukuweka nambari ya simu, kwa hiyo fuatilia maendeleo hapa kwa nambari yako "
+"ya ripoti."
+
+msgid "Follow this report"
+msgstr "Fuatilia ripoti hii"
+
+msgid "Report another problem"
+msgstr "Ripoti tatizo jingine"
+
+#, python-format
+msgid "Sent to %(department)s as “%(category)s”."
+msgstr "Imetumwa kwa %(department)s kama “%(category)s”."
+
+#, python-format
+msgid "To check by SMS, send STATUS %(ref)s to %(code)s."
+msgstr "Kuangalia kwa SMS, tuma HALI %(ref)s kwenda %(code)s."
+
+msgid ""
+"Street lights, garbage, potholes and blocked drains in Nairobi County. Takes"
+" about two minutes."
+msgstr ""
+"Taa za barabarani, taka, mashimo na mitaro iliyoziba katika Kaunti ya "
+"Nairobi. Inachukua takriban dakika mbili."
+
+msgid "The problem"
+msgstr "Tatizo"
+
+msgid "Where is it?"
+msgstr "Liko wapi?"
+
+msgid "Mark the exact spot (optional)"
+msgstr "Onyesha mahali halisi (si lazima)"
+
+msgid ""
+"Tap the map to drop a pin, or use your current location. A pin helps crews "
+"find the fault and groups your report with others at the same spot."
+msgstr ""
+"Gusa ramani kuweka alama, au tumia mahali ulipo sasa. Alama inasaidia "
+"mafundi kupata tatizo na kuunganisha ripoti yako na nyingine za mahali hapo."
+
+msgid "Use my location"
+msgstr "Tumia mahali nilipo"
+
+msgid "Remove pin"
+msgstr "Ondoa alama"
+
+msgid "Updates"
+msgstr "Taarifa"
+
+msgid ""
+"Add a phone number to get your reference number and status updates by SMS. "
+"It is only shown to county staff handling the report."
+msgstr ""
+"Weka nambari ya simu kupata nambari ya ripoti na taarifa za hali kwa SMS. "
+"Inaonekana tu kwa wafanyakazi wa kaunti wanaoshughulikia ripoti."
+
+msgid "Send report"
+msgstr "Tuma ripoti"
+
+msgid "Pin placed."
+msgstr "Alama imewekwa."
+
+msgid "Finding your location…"
+msgstr "Tunatafuta mahali ulipo…"
+
+msgid "Could not get your location. Tap the map instead."
+msgstr "Hatukuweza kupata mahali ulipo. Gusa ramani badala yake."
+
+msgid "That spot is outside Nairobi County."
+msgstr "Mahali hapo ni nje ya Kaunti ya Nairobi."
+
+msgid "Track a report"
+msgstr "Fuatilia ripoti"
+
+#, python-format
+msgid ""
+"You can also send STATUS followed by your reference number to %(code)s."
+msgstr ""
+"Unaweza pia kutuma HALI ikifuatwa na nambari yako ya ripoti kwenda %(code)s."
+
+msgid "Progress"
+msgstr "Maendeleo"
+
+msgid "Problem"
+msgstr "Tatizo"
+
+msgid "Being reviewed by county staff"
+msgstr "Inakaguliwa na wafanyakazi wa kaunti"
+
+msgid "Handled by"
+msgstr "Inashughulikiwa na"
+
+msgid "Place"
+msgstr "Mahali"
+
+msgid "Ward not given"
+msgstr "Wadi haikutajwa"
+
+msgid "Reported by"
+msgstr "Iliripotiwa kwa"
+
+msgid "Web"
+msgstr "Tovuti"
+
+msgid "Photo of the problem"
+msgstr "Picha ya tatizo"
+
+msgid "History"
+msgstr "Historia"
+
+#, python-format
+msgid "%(n)s person has reported this fault."
+msgid_plural "%(n)s people have reported this fault."
+msgstr[0] "Mtu %(n)s ameripoti tatizo hili."
+msgstr[1] "Watu %(n)s wameripoti tatizo hili."
+
+#, python-format
+msgid "Updates follow the first report, %(ref)s."
+msgstr "Taarifa zinafuata ripoti ya kwanza, %(ref)s."
+
+msgid "Report a problem here"
+msgstr "Ripoti tatizo hapa"
+
+msgid "Filter reports"
+msgstr "Chuja ripoti"
+
+msgid "Open"
+msgstr "Wazi"
+
+msgid "Resolved"
+msgstr "Imetatuliwa"
+
+msgid "All"
+msgstr "Zote"
+
+msgid ""
+"Only reports with a map pin appear on the map. SMS reports are listed below."
+msgstr ""
+"Ripoti zenye alama ya ramani pekee ndizo zinaonekana kwenye ramani. Ripoti "
+"za SMS ziko hapa chini."
+
+msgid "By type of problem"
+msgstr "Kwa aina ya tatizo"
+
+msgid "Reports"
+msgstr "Ripoti"
+
+msgid ""
+"Nothing to show here yet. If you have seen a problem in this ward, report "
+"it."
+msgstr ""
+"Hakuna cha kuonyesha bado. Kama umeona tatizo katika wadi hii, liripoti."
+
+msgid "Issues by ward"
+msgstr "Matatizo kwa wadi"
+
+msgid ""
+"Open and resolved reports in each of Nairobi's 85 wards. Pick a ward to see "
+"what has been reported there and how quickly it was fixed."
+msgstr ""
+"Ripoti zilizo wazi na zilizotatuliwa katika kila moja ya wadi 85 za Nairobi."
+" Chagua wadi kuona kilichoripotiwa na jinsi kilivyotatuliwa haraka."
+
+#, python-format
+msgid "%(o)s open, %(r)s resolved"
+msgstr "%(o)s wazi, %(r)s zimetatuliwa"
+
+msgid "What is the problem?"
+msgstr "Tatizo ni nini?"
+
+msgid ""
+"For example: the street light outside the school has been off for two weeks."
+msgstr "Mfano: taa ya barabarani nje ya shule haijawaka kwa wiki mbili."
+
+msgid "Type of problem"
+msgstr "Aina ya tatizo"
+
+msgid "Not sure, let Sema Nai decide"
+msgstr "Sina uhakika, Sema Nai iamue"
+
+msgid "Ward"
+msgstr "Wadi"
+
+msgid "Choose your ward"
+msgstr "Chagua wadi yako"
+
+msgid "Nearest landmark or street"
+msgstr "Alama ya karibu au mtaa"
+
+msgid "For example: opposite Kenol stage"
+msgstr "Mfano: mkabala na stage ya Kenol"
+
+msgid "Photo (optional)"
+msgstr "Picha (si lazima)"
+
+msgid "Phone number for SMS updates (optional)"
+msgstr "Nambari ya simu kwa taarifa za SMS (si lazima)"
+
+msgid "Your name (optional)"
+msgstr "Jina lako (si lazima)"
+
+msgid "Enter a Kenyan mobile number, for example 0712 345 678."
+msgstr "Weka nambari ya simu ya Kenya, mfano 0712 345 678."
+
+msgid "The photo must be smaller than 5 MB."
+msgstr "Picha lazima iwe chini ya MB 5."
+
+msgid "The map pin must be inside Nairobi County."
+msgstr "Alama ya ramani lazima iwe ndani ya Kaunti ya Nairobi."
+
+msgid "A reference looks like SN-4F7K9Q."
+msgstr "Nambari ya ripoti inaonekana hivi: SN-4F7K9Q."
+
+msgid "English"
+msgstr "Kiingereza"
+
+msgid "Kiswahili"
+msgstr "Kiswahili"
+
+msgid "SMS"
+msgstr "SMS"
+
+msgid "Received"
+msgstr "Imepokelewa"
+
+msgid "Assigned"
+msgstr "Imekabidhiwa"
+
+msgid "In progress"
+msgstr "Inashughulikiwa"
+
+msgid "Closed"
+msgstr "Imefungwa"
+
+#, python-format
+msgid "We could not find a report with reference %(ref)s."
+msgstr "Hatukupata ripoti yenye nambari %(ref)s."

@@ -1,0 +1,62 @@
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Sema Nai{% endblock %} | Sema Nai</title>
+  <meta name="description" content="{% translate 'Report street lights, garbage, potholes and blocked drains to Nairobi City County, and follow each report until it is fixed.' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/sema.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#main">{% translate "Skip to content" %}</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="{% url 'home' %}" aria-label="Sema Nai home">
+        <span class="brand-mark" aria-hidden="true">SN</span>
+        <span class="brand-name">Sema Nai</span>
+      </a>
+      <nav class="main-nav" aria-label="{% translate 'Main' %}">
+        <a href="{% url 'report_new' %}" class="nav-cta">{% translate "Report a problem" %}</a>
+        <a href="{% url 'track' %}">{% translate "Track" %}</a>
+        <a href="{% url 'wards' %}">{% translate "Wards" %}</a>
+        {% if user.is_authenticated and user.is_staff %}<a href="{% url 'staff:dashboard' %}">{% translate "Dashboard" %}</a>{% endif %}
+      </nav>
+      <form action="{% url 'set_language' %}" method="post" class="lang-switch">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if LANG == "sw" %}
+          <button type="submit" name="language" value="en" lang="en">English</button>
+        {% else %}
+          <button type="submit" name="language" value="sw" lang="sw">Kiswahili</button>
+        {% endif %}
+      </form>
+    </div>
+  </header>
+
+  <main id="main">
+    {% if messages %}
+      <div class="wrap">
+        {% for message in messages %}
+          <p class="flash flash-{{ message.tags }}" role="status">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>{% blocktranslate with code=SMS_SHORTCODE %}No smartphone? SMS your report to {{ code }}.{% endblocktranslate %}</p>
+      <p class="muted">{% translate "Sema Nai is a student research prototype for Nairobi City County service reporting. It is not an official county service." %}</p>
+      {% if not user.is_authenticated %}<p><a href="{% url 'login' %}">{% translate "County staff sign in" %}</a></p>
+      {% else %}<form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="linklike" type="submit">{% translate "Sign out" %}</button></form>{% endif %}
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

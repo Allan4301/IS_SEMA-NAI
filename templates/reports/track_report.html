@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n sema_tags static %}
+{% block title %}{{ report.reference }}{% endblock %}
+{% block head %}{% if report.has_location %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endif %}{% endblock %}
+{% block content %}
+<div class="wrap narrow">
+  {% include "reports/_ticket.html" %}
+
+  <ol class="progress" aria-label="{% translate 'Progress' %}">
+    {% for step in steps %}<li class="progress-{{ step.state }}"{% if step.state == "current" %} aria-current="step"{% endif %}>{{ step.label }}</li>{% endfor %}
+  </ol>
+
+  <dl class="facts">
+    <dt>{% translate "Problem" %}</dt><dd>{% if report.category %}{% localised report.category lang %}{% else %}{% translate "Being reviewed by county staff" %}{% endif %}</dd>
+    {% if report.department %}<dt>{% translate "Handled by" %}</dt><dd>{{ report.department.name }}</dd>{% endif %}
+    <dt>{% translate "Place" %}</dt><dd>{% if report.ward %}<a href="{{ report.ward.get_absolute_url }}">{{ report.ward.name }}</a>{% else %}{% translate "Ward not given" %}{% endif %}{% if report.location_text %}, {{ report.location_text }}{% endif %}</dd>
+    <dt>{% translate "Reported by" %}</dt><dd>{% if report.channel == "sms" %}SMS{% else %}{% translate "Web" %}{% endif %}</dd>
+  </dl>
+
+  <blockquote class="description">{{ report.description|linebreaksbr }}</blockquote>
+
+  {% if linked_count > 1 %}
+    <p class="callout">{% blocktranslate count n=linked_count %}{{ n }} person has reported this fault.{% plural %}{{ n }} people have reported this fault.{% endblocktranslate %}
+    {% if report.duplicate_of %}{% blocktranslate with ref=root.reference %}Updates follow the first report, {{ ref }}.{% endblocktranslate %}{% endif %}</p>
+  {% endif %}
+
+  {% if photos %}<div class="photos">{% for p in photos %}<img src="{{ p.image.url }}" alt="{% translate 'Photo of the problem' %}" loading="lazy">{% endfor %}</div>{% endif %}
+
+  {% if report.has_location %}<div id="report-map" class="map map-small" data-lat="{{ report.latitude }}" data-lng="{{ report.longitude }}"></div>{% endif %}
+
+  <h2>{% translate "History" %}</h2>
+  <ol class="timeline">
+    {% for u in updates %}
+      <li>
+        <time datetime="{{ u.created_at.isoformat }}">{{ u.created_at|date:"j M Y, H:i" }}</time>
+        {% include "reports/_status.html" with status=u.status label=u.get_status_display %}
+        {% if u.note %}<p>{{ u.note }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</div>
+{% endblock %}
+{% block scripts %}{% if report.has_location %}
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script>
+  (function () {
+    var el = document.getElementById("report-map");
+    var ll = [parseFloat(el.dataset.lat), parseFloat(el.dataset.lng)];
+    var map = L.map(el, { scrollWheelZoom: false }).setView(ll, 17);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+    L.circleMarker(ll, { radius: 9, color: "#1A1D1F", weight: 2, fillColor: "#FFC72C", fillOpacity: 1 }).addTo(map);
+  })();
+</script>
+{% endif %}{% endblock %}

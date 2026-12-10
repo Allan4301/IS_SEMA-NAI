@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Report a problem" %}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+{% endblock %}
+{% block content %}
+<div class="wrap narrow">
+  <h1>{% translate "Report a problem" %}</h1>
+  <p class="lede">{% translate "Street lights, garbage, potholes and blocked drains in Nairobi County. Takes about two minutes." %}</p>
+
+  <form method="post" enctype="multipart/form-data" class="report-form" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
+    <fieldset>
+      <legend>{% translate "The problem" %}</legend>
+      {% include "reports/_field.html" with field=form.description %}
+      {% include "reports/_field.html" with field=form.category %}
+      {% include "reports/_field.html" with field=form.photo %}
+    </fieldset>
+
+    <fieldset>
+      <legend>{% translate "Where is it?" %}</legend>
+      {% include "reports/_field.html" with field=form.ward %}
+      {% include "reports/_field.html" with field=form.location_text %}
+      <div class="field">
+        <p class="label" id="map-label">{% translate "Mark the exact spot (optional)" %}</p>
+        <p class="hint">{% translate "Tap the map to drop a pin, or use your current location. A pin helps crews find the fault and groups your report with others at the same spot." %}</p>
+        <div id="pick-map" class="map map-pick" aria-labelledby="map-label"></div>
+        <div class="map-tools">
+          <button type="button" class="btn btn-small" id="locate-me">{% translate "Use my location" %}</button>
+          <button type="button" class="btn btn-small btn-quiet" id="clear-pin" hidden>{% translate "Remove pin" %}</button>
+          <span id="pin-status" class="hint" aria-live="polite"></span>
+        </div>
+        {{ form.latitude }}{{ form.longitude }}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{% translate "Updates" %}</legend>
+      <p class="hint">{% translate "Add a phone number to get your reference number and status updates by SMS. It is only shown to county staff handling the report." %}</p>
+      {% include "reports/_field.html" with field=form.phone %}
+      {% include "reports/_field.html" with field=form.name %}
+    </fieldset>
+
+    <button class="btn btn-primary btn-wide" type="submit">{% translate "Send report" %}</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script>
+  window.SEMA_I18N = {
+    pinned: "{% translate 'Pin placed.' %}",
+    locating: "{% translate 'Finding your location…' %}",
+    locateFailed: "{% translate 'Could not get your location. Tap the map instead.' %}",
+    outside: "{% translate 'That spot is outside Nairobi County.' %}"
+  };
+</script>
+<script src="{% static 'js/report_map.js' %}"></script>
+{% endblock %}

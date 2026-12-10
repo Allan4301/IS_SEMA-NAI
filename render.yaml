@@ -1,0 +1,27 @@
+# Render Blueprint: one free web service running the Sema Nai demo.
+# The database is SQLite inside the service, built fresh on every deploy, so
+# reports submitted on the demo are lost when the service restarts or
+# redeploys. For a lasting deployment, add a PostgreSQL database and set
+# DATABASE_URL (and move the demo data step out of build.sh).
+services:
+  - type: web
+    name: sema-nai
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: gunicorn sema_nai.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEMO_PASSWORD
+        generateValue: true
+      - key: SERVE_MEDIA
+        value: "true"
+      - key: SMS_BACKEND
+        value: console
+      - key: SMS_SHORTCODE
+        value: "22384"

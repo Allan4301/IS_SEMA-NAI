@@ -4,6 +4,7 @@ Only for development and demonstrations: refuses to run when DEBUG is off
 unless --force is given.
 """
 
+import os
 import random
 from datetime import timedelta
 
@@ -42,7 +43,8 @@ SAMPLES = [
     "Kuna shida hapa tafadhali mtusaidie",
 ]
 
-DEMO_PASSWORD = "sema-demo-2026"
+# Set DEMO_PASSWORD in the environment for any deployment others can reach.
+DEMO_PASSWORD = os.environ.get("DEMO_PASSWORD") or "sema-demo-2026"
 
 
 class Command(BaseCommand):
@@ -57,6 +59,9 @@ class Command(BaseCommand):
             raise CommandError("Refusing to create demo data with DEBUG off. Use --force if you are sure.")
         if not Ward.objects.exists():
             call_command("seed_data")
+        if Report.objects.exists() and not options["force"]:
+            self.stdout.write("Reports already exist; skipping demo data.")
+            return
 
         User = get_user_model()
         accounts = [("admin", None, True)] + [(f"{d.slug}-officer", d, False) for d in Department.objects.all()]
@@ -102,4 +107,5 @@ class Command(BaseCommand):
                     intake.update_status(report, target, note="", notify=False)
 
         self.stdout.write(self.style.SUCCESS(f"Created {options['reports']} sample reports."))
-        self.stdout.write(f"Staff accounts (password '{DEMO_PASSWORD}'): " + ", ".join(a[0] for a in accounts))
+        shown = DEMO_PASSWORD if not os.environ.get("DEMO_PASSWORD") else "from DEMO_PASSWORD"
+        self.stdout.write(f"Staff accounts (password {shown}): " + ", ".join(a[0] for a in accounts))
